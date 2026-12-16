@@ -1,7 +1,12 @@
 package com.sky.mapper;
 
+import com.sky.annotation.AutoFill;
+import com.sky.dto.DishDTO;
+import com.sky.entity.Dish;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+
+import static com.sky.enumeration.OperationType.INSERT;
 
 @Mapper
 public interface DishMapper {
@@ -12,4 +17,10 @@ public interface DishMapper {
      */
     @Select("select count(id) from dish where category_id = #{categoryId}")
     Integer countByCategoryId(Long categoryId);
+    /**
+     * 新增菜品
+     * @param dish
+     */
+    @AutoFill(value = INSERT)
+    void insert(Dish dish);
 }
