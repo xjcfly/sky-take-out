@@ -68,6 +68,10 @@ public class EmployeeServiceImpl implements EmployeeService {
         //3、返回实体对象
         return employee;
     }
+    /**
+     * 新增员工
+     * @param employeeDTO
+     */
 
     @Override
     public void save(EmployeeDTO employeeDTO) {
@@ -88,6 +92,11 @@ public class EmployeeServiceImpl implements EmployeeService {
         //调用mapper层
         employeeMapper.insert(employee);
     }
+    /**
+     * 员工分页查询
+     * @param employeePageQueryDTO
+     * @return
+     */
 
     @Override
     public PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO) {
@@ -98,4 +107,39 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult( page.getTotal(),page.getResult());
     }
 
+    /**
+     * 修改员工状态
+     * @param status
+     * @param id
+     */
+    @Override
+    public void updateStatus(Integer status, Long id) {
+        Employee employee =Employee.builder()
+                .status(status)
+                .id(id)
+                .updateTime(LocalDateTime.now())
+                .updateUser(BaseContext.getCurrentId())
+                .build();
+        employeeMapper.update(employee);
+    }
+
+    /**
+     * 根据id修改员工信息
+     * @param employeeDTO
+     */
+    @Override
+    public void update(EmployeeDTO employeeDTO) {
+        //根据id修改员工信息
+        Employee employee = Employee.builder()
+                .updateTime(LocalDateTime.now())
+                .updateUser(BaseContext.getCurrentId())
+                .build();
+        BeanUtils.copyProperties(employeeDTO, employee);
+        employeeMapper.update(employee);
+    }
+
+    @Override
+    public Employee findById(Long id) {
+        return employeeMapper.selectById(id);
+    }
 }

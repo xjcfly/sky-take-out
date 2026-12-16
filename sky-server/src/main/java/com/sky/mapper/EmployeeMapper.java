@@ -1,6 +1,7 @@
 package com.sky.mapper;
 
 import com.github.pagehelper.Page;
+import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeePageQueryDTO;
 import com.sky.entity.Employee;
 import com.sky.result.PageResult;
@@ -22,6 +23,21 @@ public interface EmployeeMapper {
      * @param employee
      */
     void insert(Employee employee);
-
+    /**
+     * 分页查询员工
+     * @param employeePageQueryDTO
+     * @return
+     */
     Page<Employee> selectPage(EmployeePageQueryDTO employeePageQueryDTO);
+    /**
+     * 修改员工信息
+     * @param employee
+     */
+    void update(Employee employee);
+    /**
+     * 根据id查询员工信息
+     * @param id
+     * @return
+     */
+    Employee selectById(Long id);
 }
