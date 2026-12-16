@@ -41,10 +41,6 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void save(CategoryDTO categoryDTO) {
         Category category = Category.builder()
-                .createTime(LocalDateTime.now())
-                .updateTime(LocalDateTime.now())
-                .createUser(BaseContext.getCurrentId())
-                .updateUser(BaseContext.getCurrentId())
                 .status(DISABLE)
                 .build();
         BeanUtils.copyProperties(categoryDTO, category);
@@ -74,8 +70,6 @@ public class CategoryServiceImpl implements CategoryService {
     public void update(CategoryDTO categoryDTO) {
         Category category = Category.builder()
                 .id(categoryDTO.getId())
-                .updateTime(LocalDateTime.now())
-                .updateUser(BaseContext.getCurrentId())
                 .build();
         BeanUtils.copyProperties(categoryDTO, category);
         categoryMapper.update(category);
