@@ -12,6 +12,7 @@ import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
 import static com.sky.enumeration.OperationType.INSERT;
+import static com.sky.enumeration.OperationType.UPDATE;
 
 @Mapper
 public interface DishMapper {
@@ -44,4 +45,7 @@ public interface DishMapper {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
+
+    @AutoFill(value = UPDATE)
+    void update(Dish dish);
 }
