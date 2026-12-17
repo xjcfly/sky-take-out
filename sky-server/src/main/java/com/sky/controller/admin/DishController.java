@@ -2,6 +2,7 @@ package com.sky.controller.admin;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
@@ -79,11 +80,29 @@ public class DishController {
         dishService.updateWithFlavor(dishDTO);
         return Result.success();
     }
+    /**
+     * 修改菜品状态
+     * @param status
+     */
     @PostMapping("/status/{status}")
     @ApiOperation("修改菜品状态")
     public Result updateStatus(@PathVariable Integer status,Long id) {
         log.info("修改菜品状态：{}", status);
         dishService.updateStatus(status, id);
         return Result.success();
+    }
+    /**
+     * 根据条件查询菜品列表
+     * @param categoryId
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation("根据条件查询菜品列表")
+    public Result<List<Dish>> list( Long categoryId) {
+        log.info("根据条件查询菜品列表");
+        //根据分类id查询菜品列表
+        List<Dish> list = dishService.list(categoryId);
+        //返回结果
+        return Result.success(list);
     }
 }

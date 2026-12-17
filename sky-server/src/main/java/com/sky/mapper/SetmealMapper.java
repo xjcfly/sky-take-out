@@ -1,7 +1,16 @@
 package com.sky.mapper;
 
+import com.github.pagehelper.Page;
+import com.sky.annotation.AutoFill;
+import com.sky.dto.SetmealPageQueryDTO;
+import com.sky.entity.Setmeal;
+import com.sky.entity.SetmealDish;
+import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
+
+import static com.sky.enumeration.OperationType.INSERT;
 
 @Mapper
 public interface SetmealMapper {
@@ -11,7 +20,17 @@ public interface SetmealMapper {
      * @param id
      * @return
      */
-    @Select("select count(id) from setmeal where category_id = #{categoryId}")
     Integer countByCategoryId(Long id);
-
+    /**
+     * 分页查询套餐
+     * @param setmealPageQueryDTO
+     * @return
+     */
+    Page<SetmealVO> selectPage(SetmealPageQueryDTO setmealPageQueryDTO);
+    /**
+     * 新增套餐
+     * @param setmeal
+     */
+    @AutoFill(value = INSERT)
+    void insert(Setmeal setmeal);
 }

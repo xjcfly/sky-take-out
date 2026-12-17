@@ -43,7 +43,17 @@ public interface DishMapper {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
-
+    /**
+     * 根据id修改菜品
+     * @param dish
+     */
     @AutoFill(value = UPDATE)
     void update(Dish dish);
+
+    /**
+     * 根据分类id查询菜品列表
+     * @param categoryId
+     * @return
+     */
+    List<Dish> selectlist(Long categoryId);
 }

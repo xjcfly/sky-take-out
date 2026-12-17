@@ -105,4 +105,18 @@
         from dish
         where id = #{id}
     </select>
+    <select id="selectlist" resultType="com.sky.entity.Dish">
+        select category_id,
+               create_time,
+               create_user,
+               description,
+               id,
+               image,
+               name,
+               price,
+               status,
+               update_time
+        from dish
+        where category_id = #{categoryId}
+    </select>
 </mapper>

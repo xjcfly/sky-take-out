@@ -147,4 +147,9 @@ public class DishServiceImpl implements DishService {
                 .build();
         dishMapper.update(dish);
     }
+
+    @Override
+    public List<Dish> list(Long categoryId) {
+        return dishMapper.selectlist(categoryId);
+    }
 }
