@@ -20,6 +20,7 @@ public class CategoryController {
     private CategoryService categoryService;
     /**
      * 增加分类
+     * @param categoryDTO
      */
     @ApiOperation("增加分类")
     @PostMapping
@@ -30,6 +31,7 @@ public class CategoryController {
     }
     /**
      * 分页查询
+     * @param categoryPageQueryDTO
      */
     @ApiOperation("分页查询")
     @GetMapping("/page")
@@ -42,6 +44,7 @@ public class CategoryController {
     }
     /**
      * 修改分类
+     * @param categoryDTO
      */
     @ApiOperation("修改分类")
     @PutMapping
@@ -52,6 +55,7 @@ public class CategoryController {
     }
     /**
      * 删除分类
+     * @param id
      */
     @ApiOperation("删除分类")
     @DeleteMapping
@@ -62,6 +66,8 @@ public class CategoryController {
     }
     /**
      * 修改分类状态
+     * @param id
+     * @param status
      */
     @ApiOperation("修改分类状态")
     @PostMapping("/status/{status}")
@@ -70,6 +76,10 @@ public class CategoryController {
         categoryService.updateStatus(id, status);
         return Result.success();
     }
+    /**
+     * 根据类型查询分类
+     * @param type
+     */
     @ApiOperation("根据类型查询分类")
     @GetMapping("/list")
     public Result queryByType(Integer type) {

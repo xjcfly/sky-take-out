@@ -1,10 +1,15 @@
 package com.sky.mapper;
 
+import com.github.pagehelper.Page;
 import com.sky.annotation.AutoFill;
 import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
+import com.sky.vo.DishVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 import static com.sky.enumeration.OperationType.INSERT;
 
@@ -15,7 +20,6 @@ public interface DishMapper {
      * @param categoryId
      * @return
      */
-    @Select("select count(id) from dish where category_id = #{categoryId}")
     Integer countByCategoryId(Long categoryId);
     /**
      * 新增菜品
@@ -23,4 +27,21 @@ public interface DishMapper {
      */
     @AutoFill(value = INSERT)
     void insert(Dish dish);
+    /**
+     * 根据条件查询菜品分页列表
+     * @param dishPageQueryDTO
+     * @return
+     */
+    Page<DishVO> selectPage(DishPageQueryDTO dishPageQueryDTO);
+    /**
+     * 根据id查询菜品
+     * @param id
+     * @return
+     */
+    Dish getById(Long id);
+    /**
+     * 根据id删除菜品
+     * @param ids
+     */
+    void deleteBatch(List<Long> ids);
 }

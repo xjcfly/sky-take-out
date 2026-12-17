@@ -15,6 +15,8 @@ import java.io.IOException;
 import java.nio.channels.MulticastChannel;
 import java.util.UUID;
 
+import static com.sky.constant.MessageConstant.UPLOAD_FAILED;
+
 @RestController
 @RequestMapping("/admin/common")
 @Slf4j
@@ -42,6 +44,6 @@ public class CommonController {
             log.error("文件上传失败:{}", e);
         }
 
-        return Result.error("文件上传失败");
+        return Result.error(UPLOAD_FAILED);
     }
 }
