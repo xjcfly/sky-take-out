@@ -56,4 +56,11 @@ public interface DishMapper {
      * @return
      */
     List<Dish> selectlist(Long categoryId);
+    /**
+     * 根据分类id查询菜品列表
+     * @param id
+     * @return
+     */
+
+    List<Dish> getBySetmealId(Long id);
 }

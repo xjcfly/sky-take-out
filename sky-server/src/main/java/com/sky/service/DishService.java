@@ -49,6 +49,10 @@ public interface DishService {
      * @param status
      */
     void updateStatus(Integer status, Long id);
-
+    /**
+     * 根据分类id查询菜品列表
+     * @param categoryId
+     * @return
+     */
     List<Dish> list(Long categoryId);
 }

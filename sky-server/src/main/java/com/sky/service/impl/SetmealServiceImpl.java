@@ -2,17 +2,19 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Dish;
-import com.sky.entity.DishFlavor;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
+import com.sky.exception.DeletionNotAllowedException;
+import com.sky.exception.SetmealEnableFailedException;
+import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
 import com.sky.service.SetmealService;
-import com.sky.vo.DishVO;
 import com.sky.vo.SetmealVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,12 +24,19 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collections;
 import java.util.List;
 
+import static com.sky.constant.MessageConstant.SETMEAL_ENABLE_FAILED;
+import static com.sky.constant.MessageConstant.SETMEAL_ON_SALE;
+import static com.sky.constant.StatusConstant.ENABLE;
+
 @Service
 public class SetmealServiceImpl implements SetmealService {
     @Autowired
     private SetmealMapper setmealMapper;
     @Autowired
     private SetmealDishMapper setmealDishMapper;
+    @Autowired
+    private DishMapper dishMapper;
+
 
     /**
      * 分页查询套餐信息
@@ -128,10 +137,42 @@ public class SetmealServiceImpl implements SetmealService {
      */
     @Override
     public void updateStatus(Integer status, Long id) {
+        //判断套餐内菜品是否在售
+        if(status == ENABLE){
+
+            List<Dish> dishList = dishMapper.getBySetmealId(id);
+            if(dishList != null && dishList.size() > 0){
+                dishList.forEach(dish -> {
+                    if(StatusConstant.DISABLE == dish.getStatus()){
+                        throw new SetmealEnableFailedException(SETMEAL_ENABLE_FAILED);
+                    }
+                });
+            }
+        }
+
         Setmeal setmeal = Setmeal.builder()
                 .id(id)
                 .status(status)
                 .build();
         setmealMapper.update(setmeal);
+    }
+
+    /**
+     * 批量删除套餐
+     * @param ids
+     */
+    @Override
+    @Transactional
+    public void delete(List<Long> ids) {
+        for (Long id : ids) {
+            Setmeal setmeal = setmealMapper.getById(id);
+            if (setmeal.getStatus() == ENABLE) {
+                throw new DeletionNotAllowedException(SETMEAL_ON_SALE);
+            }
+        }
+        // 删除套餐
+        setmealMapper.deleteBatch(ids);
+        // 删除套餐和菜品的关联关系
+        setmealDishMapper.deleteBySetmealId(ids);
     }
 }
