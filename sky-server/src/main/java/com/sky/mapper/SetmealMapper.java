@@ -11,6 +11,7 @@ import org.apache.ibatis.annotations.Mapper;
 import java.util.List;
 
 import static com.sky.enumeration.OperationType.INSERT;
+import static com.sky.enumeration.OperationType.UPDATE;
 
 @Mapper
 public interface SetmealMapper {
@@ -33,4 +34,17 @@ public interface SetmealMapper {
      */
     @AutoFill(value = INSERT)
     void insert(Setmeal setmeal);
+    /**
+     * 更新套餐
+     * @param setmeal
+     */
+    @AutoFill(value = UPDATE)
+    void update(Setmeal setmeal);
+
+    /**
+     * 根据id查询套餐
+     * @param id
+     * @return
+     */
+    Setmeal getById(Long id);
 }
