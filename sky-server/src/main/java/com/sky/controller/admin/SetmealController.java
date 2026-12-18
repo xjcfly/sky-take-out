@@ -68,4 +68,16 @@ public class SetmealController {
         setmealService.updateWithDish(setmealDTO);
         return Result.success();
     }
+    /**
+     * 修改套餐状态
+     * @param status
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("修改套餐状态")
+    public Result updateStatus(@PathVariable Integer status,Long id) {
+        log.info("修改套餐状态，{},{}", status,id);
+        setmealService.updateStatus(status, id);
+        return Result.success();
+    }
 }

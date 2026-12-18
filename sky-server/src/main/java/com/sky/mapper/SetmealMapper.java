@@ -40,7 +40,6 @@ public interface SetmealMapper {
      */
     @AutoFill(value = UPDATE)
     void update(Setmeal setmeal);
-
     /**
      * 根据id查询套餐
      * @param id

@@ -29,4 +29,9 @@ public interface SetmealService {
      * @return
      */
     SetmealVO getById(Long id);
+    /**
+     * 修改套餐状态
+     * @param status
+     */
+    void updateStatus(Integer status, Long id);
 }
