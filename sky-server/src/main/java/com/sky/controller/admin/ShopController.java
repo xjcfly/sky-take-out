@@ -26,8 +26,8 @@ public class ShopController {
     @PutMapping("/{status}")
     @ApiOperation("设置营业状态")
     public Result setOpenStatus(@PathVariable Integer status) {
-        log.info("设置店铺营业状态为：{}", status==1 ? "营业中" : "打烊中");
-        redisTemplate.opsForValue().set("KEY", status);
+        log.info("设置店铺营业状态为：{}", Integer.valueOf(1).equals(status) ? "营业中" : "打烊中");
+        redisTemplate.opsForValue().set(KEY, status);
         return Result.success();
     }
     /**
@@ -39,8 +39,8 @@ public class ShopController {
     public Result<Integer> getOpenStatus() {
         // 从Redis中获取店铺的营业状态
         Integer status = (Integer) redisTemplate
-                .opsForValue().get("KEY");
-        log.info("获取店铺营业状态为：{}", status==1 ? "营业中" : "打烊中");
+                .opsForValue().get(KEY);
+        log.info("获取店铺营业状态为：{}", Integer.valueOf(1).equals(status) ? "营业中" : "打烊中");
         return Result.success(status);
     }
 }

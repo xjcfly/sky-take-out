@@ -7,7 +7,7 @@ sky:
     username: root
     password: '061015'
   redis:
-    host: 192.168.43.129
+    host: 192.168.43.130
     port: 6379
     password: '061015'
     database: 1
@@ -16,3 +16,6 @@ sky:
     access-key-id: ${OSS_ACCESS_KEY_ID:}
     access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
     bucket-name: xjccangqiong
+  wechat:
+    appid: ${WECHAT_APPID}
+    secret: ${WECHAT_SECRET}

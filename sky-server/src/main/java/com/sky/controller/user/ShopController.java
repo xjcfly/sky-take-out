@@ -19,14 +19,18 @@ public class ShopController {
     public static final String KEY = "SHOP_STATUS";
     @Autowired
     private RedisTemplate redisTemplate;
-
+    /**
+     * 获取店铺的营业状态
+     *
+     * @return
+     */
     @GetMapping("/status")
     @ApiOperation("获取营业状态")
     public Result<Integer> getOpenStatus() {
         // 从Redis中获取店铺的营业状态
         Integer status = (Integer) redisTemplate
                 .opsForValue().get(KEY);
-        log.info("获取店铺营业状态为：{}", status==1 ? "营业中" : "打烊中");
+        log.info("获取店铺营业状态为：{}", Integer.valueOf(1).equals(status) ? "营业中" : "打烊中");
         return Result.success(status);
     }
 }
