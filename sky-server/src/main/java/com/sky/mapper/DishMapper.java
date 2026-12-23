@@ -63,4 +63,10 @@ public interface DishMapper {
      */
 
     List<Dish> getBySetmealId(Long id);
+    /**
+     * 根据条件查询菜品列表
+     * @param dish
+     * @return
+     */
+    List<Dish> list(Dish dish);
 }
